@@ -3,31 +3,29 @@
 The public website for ARMS, a local-first, open-source gateway that gives
 AI agents real tools, starting with a native Gmail connector.
 
-The site is plain HTML and CSS with no build step and no dependencies. It
-hosts the landing page plus the privacy policy and terms of service that
-the Gmail connector's Google OAuth consent screen links to.
+The site is a static Astro build, run with Bun. It hosts the landing page
+plus the privacy policy and terms of service that the Gmail connector's
+Google OAuth consent screen links to.
 
-- **Landing page.** `public/index.html` introduces ARMS, its
+- **Landing page.** `src/pages/index.astro` introduces ARMS, its
   approval-gated Gmail connector and its bring-your-own-OAuth model.
-- **Privacy policy.** `public/privacy/` covers which Gmail scopes the
-  connector requests, where data is stored and how to revoke access.
-- **Terms of service.** `public/terms/` sets out the self-hosted terms,
-  user responsibilities and the warranty disclaimer.
-- **Static output.** Everything lives under `public/`; any static file
-  host or CDN can serve the directory as-is.
+- **Privacy policy.** `src/pages/privacy.astro` covers which Gmail scopes
+  the connector requests, where data is stored and how to revoke access.
+- **Terms of service.** `src/pages/terms.astro` sets out the self-hosted
+  terms, user responsibilities and the warranty disclaimer.
+- **Static output.** `bun run build` writes plain HTML and CSS to `dist/`;
+  any static file host or CDN can serve that directory as-is.
 
 ## Run it
 
-Needs any static file server. No runtime, toolchain or services.
+Needs Bun.
 
 ```bash
-npx serve public
-# or
-python3 -m http.server --directory public 8000
+bun install --frozen-lockfile
+bun run dev        # local preview
+bun run build      # static site in dist/
+bun run grade      # every check, each with its own exit line
 ```
-
-Then open the printed URL (`http://localhost:8000` for the Python
-command).
 
 ## License
 
