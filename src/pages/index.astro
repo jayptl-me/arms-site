@@ -5,14 +5,14 @@ import "../ui/button/button.css";
 import "../styles/v2-home.css";
 import { claims } from "../claims.ts";
 import { metrics, trace, verdictClass } from "../lib/directions.ts";
-import Art from "../pages/look/v2-art.astro";
+import Art from "../components/v2-art.astro";
 
 /* Phase 2 (15 Dec): Option A "Quiet ring" is the homepage (Jay's pick).
    Every section the signal home had is kept: hero with console proof and
    harness chips, metrics, policy filter + trace + full-log link, connection
    map (all 5 columns whole at 1280; scrolls inside its card at 375),
    connector inventory (12), the four claim groups, and the close.
-   Code-drawn illustrations per section in src/pages/look/v2-art.astro. */
+   Code-drawn illustrations per section in src/components/v2-art.astro. */
 
 const mapRows = [
   { name: "Claude Code", cells: [1, 1, 0, 1, 1] },
