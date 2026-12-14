@@ -64,7 +64,7 @@ const jsonld = {
 };
 ---
 
-<Base title="ARMS, a local-first AI agent gateway" description="Open-source tools for agents, on your machine.">
+<Base title="ARMS, a local-first AI agent gateway" description="Tools for agents, on your machine.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   <div class="v2-page" data-direction="quiet-ring">
     <section class="v2-hero">
@@ -131,7 +131,7 @@ const jsonld = {
       </div>
       <figure class="v2-map-card" tabindex="0" aria-label="Sample of which harness may reach which connector">
         <figcaption><span>connection map</span><span>sample</span></figcaption>
-        <div class="v2-map-scroll">
+        <div class="v2-map-scroll" tabindex="0" aria-label="Connection map, scrollable. Which harness may reach which connector.">
         <table>
           <colgroup><col class="v2-map-label" /></colgroup>
           <thead>
@@ -207,7 +207,7 @@ const jsonld = {
       <p class="v2-kicker">Open tools, local first</p>
       <h2>The gateway stays inspectable.</h2>
       <p>
-        ARMS is open source, runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.
+        ARMS runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.
       </p>
       <div class="v2-actions">
         <Button as="a" href={claims.action.href} variant="primary" size="large">{claims.action.label}</Button>

@@ -77,8 +77,8 @@ export const claims = {
     },
   ],
   action: {
-    label: "Get ARMS on GitHub",
-    href: "https://github.com/Whyknot-live/ARMS",
+    label: "Request early access",
+    href: "https://github.com/jayptl-me/arms-site/issues/new?title=Early%20access%20request",
   },
   issue: {
     label: "Open an issue",
