@@ -14,8 +14,8 @@ function text(pattern: RegExp, label: string): string {
   return match[1].replace(/\s+/g, " ").trim();
 }
 
-const headline = text(/<h1>([^<]+)<\/h1>/, "headline");
-const sentence = text(/<p class="lead">([^<]+)<\/p>/, "sentence");
+const headline = text(/<h1 class="sharpen">([^<]+)<\/h1>/, "headline");
+const sentence = text(/<p class="v2-lead[^"]*">([^<]+)<\/p>/, "sentence");
 const action = text(
   /<a class="ss-button[^"]*ss-button--primary[^"]*" href="https:\/\/github\.com\/Whyknot-live\/ARMS"[^>]*>\s*<span class="ss-button__label">([^<]*)<\/span>/,
   "action",
