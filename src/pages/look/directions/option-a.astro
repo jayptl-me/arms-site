@@ -1,0 +1,115 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { claims } from "../../../claims.ts";
+import { metrics } from "../../../lib/directions.ts";
+import Art from "../v2-art.astro";
+
+/* Option A — Quiet ring. One centred column, generous air, the ring and the
+   trace carry the page. Motion: text sharpens in on load (blur to crisp),
+   sections fade and rise on scroll; reduced motion paints the static frame. */
+---
+
+<Base title="ARMS v2 option A — Quiet ring" description="Preview direction A for the ARMS homepage v2." unindexed>
+  <link slot="head" rel="stylesheet" href="/preview-v2/option-a.css" />
+  <div class="opt-a">
+    <section class="a-hero">
+      <p class="a-kicker reveal">Local-first agent gateway</p>
+      <h1 class="sharpen">{claims.headline}</h1>
+      <p class="a-lead reveal">{claims.lead}</p>
+      <p class="a-opening reveal">{claims.opening}</p>
+      <div class="a-actions reveal">
+        <a class="a-primary" href={claims.action.href}>{claims.action.label}</a>
+        <a class="a-secondary" href="#map">See the connection map</a>
+      </div>
+      <p class="a-harnesslead reveal">{claims.harnessLead}</p>
+      <div class="a-harnesses reveal" aria-label="Supported harnesses">
+        {claims.harnesses.map((h) => <span>{h}</span>)}
+      </div>
+      <div class="a-hero-art reveal"><Art art="hero-trace" /></div>
+    </section>
+
+    <section class="a-metrics reveal" aria-label="Product facts">
+      {metrics.map((m, i) => (
+        <article>
+          <span class={`a-num st-${i + 1}`}>{m.value}</span>
+          <span class="a-label">{m.label}</span>
+          <span class="a-note">0{i + 1} · {m.note}</span>
+        </article>
+      ))}
+    </section>
+
+    <section class="a-band reveal">
+      <div class="a-band-copy">
+        <p class="a-kicker">What it does</p>
+        <h2>One place every call passes.</h2>
+        <p>{claims.does[0].body}</p>
+        <p>{claims.does[1].body}</p>
+        <p>{claims.does[2].body}</p>
+      </div>
+      <div class="a-band-art"><Art art="router" /></div>
+    </section>
+
+    <section class="a-band reveal">
+      <div class="a-band-art"><Art art="policy" /></div>
+      <div class="a-band-copy">
+        <p class="a-kicker">Before a call goes out</p>
+        <h2>Policy decides, on the record.</h2>
+        <p>{claims.decisions[0].body}</p>
+        <p>{claims.decisions[1].body}</p>
+        <p>{claims.decisions[2].body}</p>
+      </div>
+    </section>
+
+    <section class="a-band reveal" id="map">
+      <div class="a-band-copy">
+        <p class="a-kicker">Connection map</p>
+        <h2>Which harness may reach which tool.</h2>
+        <p>{claims.plane[2].body}</p>
+      </div>
+      <div class="a-band-art"><Art art="map" /></div>
+    </section>
+
+    <section class="a-band reveal">
+      <div class="a-band-art"><Art art="connectors" /></div>
+      <div class="a-band-copy">
+        <p class="a-kicker">Connector inventory</p>
+        <h2>Named tools, no decoration.</h2>
+        <p>{claims.plane[1].body}</p>
+      </div>
+    </section>
+
+    <section class="a-band reveal">
+      <div class="a-band-copy">
+        <p class="a-kicker">Still on your machine</p>
+        <h2>The vault stays with you.</h2>
+        <p>{claims.local[1].body}</p>
+        <p>{claims.local[2].body}</p>
+        <p>{claims.local[0].body}</p>
+      </div>
+      <div class="a-band-art"><Art art="vault" /></div>
+    </section>
+
+    <section class="a-close reveal">
+      <Art art="close-ring" />
+      <h2>The gateway stays inspectable.</h2>
+      <p>ARMS is open source, runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.</p>
+      <div class="a-actions">
+        <a class="a-primary" href={claims.action.href}>{claims.action.label}</a>
+        <a class="a-secondary" href={claims.issue.href}>{claims.issue.label}</a>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".opt-a .reveal");
+      if (reduced || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>
