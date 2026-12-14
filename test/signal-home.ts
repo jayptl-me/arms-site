@@ -47,7 +47,7 @@ need("Still on your machine");
 need("Encrypted vault.");
 need("The gateway stays inspectable.");
 need("ss-button--primary");
-need('href="https://github.com/Whyknot-live/ARMS"');
+need('href="https://github.com/jayptl-me/arms-site/issues/new?title=Early%20access%20request"');
 need("prefers-reduced-motion");
 
 for (const marker of [
