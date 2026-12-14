@@ -17,7 +17,7 @@ function text(pattern: RegExp, label: string): string {
 const headline = text(/<h1 class="sharpen">([^<]+)<\/h1>/, "headline");
 const sentence = text(/<p class="v2-lead[^"]*">([^<]+)<\/p>/, "sentence");
 const action = text(
-  /<a class="ss-button[^"]*ss-button--primary[^"]*" href="https:\/\/github\.com\/Whyknot-live\/ARMS"[^>]*>\s*<span class="ss-button__label">([^<]*)<\/span>/,
+  /<a class="ss-button[^"]*ss-button--primary[^"]*" href="https:\/\/github\.com\/jayptl-me\/arms-site\/issues\/new?title=Early%20access%20request"[^>]*>\s*<span class="ss-button__label">([^<]*)<\/span>/,
   "action",
 );
 if (!html.includes("https://github.com/jayptl-me/arms-site/issues")) {
