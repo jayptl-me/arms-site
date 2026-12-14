@@ -1,0 +1,159 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { claims } from "../../../claims.ts";
+import { metrics } from "../../../lib/directions.ts";
+import Art from "../../../components/v2-art.astro";
+
+/* Option C — Signal objects, illustrated. Current signal system extended with
+   a code-drawn illustration per section. Reduced motion paints the static frame. */
+---
+
+<Base title="ARMS v2 option C — Signal objects, illustrated" description="Preview direction C for the ARMS homepage v2." unindexed>
+  <link slot="head" rel="stylesheet" href="/preview-v2/option-c.css" />
+  <div class="opt-c">
+    <section class="c-hero">
+      <div class="c-copy">
+        <p class="c-kicker">Local-first agent gateway</p>
+        <h1>{claims.headline}</h1>
+        <p class="c-lead">{claims.lead}</p>
+        <p class="c-opening">{claims.opening}</p>
+        <div class="c-actions">
+          <a class="c-primary" href={claims.action.href}>{claims.action.label}</a>
+          <a class="c-secondary" href="#map">See policy proof</a>
+        </div>
+        <p class="c-harnesslead">{claims.harnessLead}</p>
+        <div class="c-harnesses" aria-label="Supported harnesses">
+          {claims.harnesses.map((h) => <span>{h}</span>)}
+        </div>
+      </div>
+      <div class="c-proof"><Art art="hero-trace" /></div>
+    </section>
+
+    <section class="c-metrics reveal" aria-label="Product facts">
+      {metrics.map((m, i) => (
+        <article>
+          <span class={`c-num st-${i + 1}`}>{m.value}</span>
+          <span class="c-label">{m.label}</span>
+          <span class="c-note">0{i + 1} · {m.note}</span>
+        </article>
+      ))}
+    </section>
+
+    <section class="c-band reveal">
+      <div class="c-band-head">
+        <div>
+          <p class="c-kicker">What it does</p>
+          <h2>One place every call passes.</h2>
+        </div>
+      </div>
+      <div class="c-grid2">
+        <div class="c-copy-block">
+          <h3>{claims.does[0].title}</h3>
+          <p>{claims.does[0].body}</p>
+          <h3>{claims.does[1].title}</h3>
+          <p>{claims.does[1].body}</p>
+          <h3>{claims.does[2].title}</h3>
+          <p>{claims.does[2].body}</p>
+        </div>
+        <div class="c-artbox"><Art art="router" /></div>
+      </div>
+    </section>
+
+    <section class="c-band reveal">
+      <div class="c-band-head">
+        <div>
+          <p class="c-kicker">Before a call goes out</p>
+          <h2>Policy decides, on the record.</h2>
+        </div>
+      </div>
+      <div class="c-grid2">
+        <div class="c-artbox"><Art art="policy" /></div>
+        <div class="c-copy-block">
+          <h3>{claims.decisions[0].title}</h3>
+          <p>{claims.decisions[0].body}</p>
+          <h3>{claims.decisions[1].title}</h3>
+          <p>{claims.decisions[1].body}</p>
+          <h3>{claims.decisions[2].title}</h3>
+          <p>{claims.decisions[2].body}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-band reveal" id="map">
+      <div class="c-band-head">
+        <div>
+          <p class="c-kicker">Connection map</p>
+          <h2>Which harness may reach which tool.</h2>
+        </div>
+      </div>
+      <div class="c-grid2">
+        <div class="c-copy-block">
+          <p>{claims.plane[2].body}</p>
+          <p>{claims.plane[0].body}</p>
+          <p>{claims.plane[1].body}</p>
+        </div>
+        <div class="c-artbox"><Art art="map" /></div>
+      </div>
+    </section>
+
+    <section class="c-band reveal">
+      <div class="c-band-head">
+        <div>
+          <p class="c-kicker">Connector inventory</p>
+          <h2>Named tools, no decoration.</h2>
+        </div>
+      </div>
+      <div class="c-grid2">
+        <div class="c-artbox"><Art art="connectors" /></div>
+        <div class="c-copy-block">
+          <p>{claims.connectors.map((c) => c.name).join(", ")}.</p>
+          <p>Community servers you register stay listed across restarts, under a namespace you name.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-band reveal">
+      <div class="c-band-head">
+        <div>
+          <p class="c-kicker">Still on your machine</p>
+          <h2>The vault stays with you.</h2>
+        </div>
+      </div>
+      <div class="c-grid2">
+        <div class="c-copy-block">
+          <h3>{claims.local[1].title}</h3>
+          <p>{claims.local[1].body}</p>
+          <h3>{claims.local[2].title}</h3>
+          <p>{claims.local[2].body}</p>
+          <h3>{claims.local[0].title}</h3>
+          <p>{claims.local[0].body}</p>
+        </div>
+        <div class="c-artbox"><Art art="vault" /></div>
+      </div>
+    </section>
+
+    <section class="c-close reveal">
+      <Art art="close-ring" />
+      <p class="c-kicker">Open tools, local first</p>
+      <h2>The gateway stays inspectable.</h2>
+      <p>ARMS runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.</p>
+      <div class="c-actions">
+        <a class="c-primary" href={claims.action.href}>{claims.action.label}</a>
+        <a class="c-secondary" href={claims.issue.href}>{claims.issue.label}</a>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".opt-c .reveal");
+      if (reduced || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>

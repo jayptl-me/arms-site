@@ -2,21 +2,17 @@
 import Base from "../layouts/Base.astro";
 import { Button } from "../ui/button/button.tsx";
 import "../ui/button/button.css";
-import "../styles/directions/signal.css";
-import "../styles/signal-site.css";
+import "../styles/v2-home.css";
 import { claims } from "../claims.ts";
-import { metrics, verdictClass } from "../lib/directions.ts";
+import { metrics, trace, verdictClass } from "../lib/directions.ts";
+import Art from "../components/v2-art.astro";
 
-/* Sample entries shaped like the live audit: harness -> connector.tool, the policy
-   verdict, and the call time. Names and verdicts are the product's own words. */
-const trace = [
-  { harness: "claude-code", call: "gmail.list_threads", verdict: "ALLOWED", ms: "84" },
-  { harness: "cursor", call: "github.create_pull_request", verdict: "DENIED_HARNESS_TOOL", ms: "—" },
-  { harness: "windsurf", call: "plane.create_work_item", verdict: "ALLOWED", ms: "121" },
-  { harness: "opencode", call: "slack.post_message", verdict: "RATE_LIMITED_RPS", ms: "—" },
-  { harness: "claude-desktop", call: "arms.get_status", verdict: "ALLOWED", ms: "3" },
-  { harness: "claude-code", call: "github.list_workflow_runs", verdict: "ALLOWED", ms: "97" },
-];
+/* Phase 2 (15 Dec): Option A "Quiet ring" is the homepage (Jay's pick).
+   Every section the signal home had is kept: hero with console proof and
+   harness chips, metrics, policy filter + trace + full-log link, connection
+   map (all 5 columns whole at 1280; scrolls inside its card at 375),
+   connector inventory (12), the four claim groups, and the close.
+   Code-drawn illustrations per section in src/components/v2-art.astro. */
 
 const mapRows = [
   { name: "Claude Code", cells: [1, 1, 0, 1, 1] },
@@ -49,6 +45,12 @@ const claimGroups = [
   ["Still on your machine", claims.local],
 ] as const;
 
+const bandArt: Record<string, string> = {
+  "What it does": "router",
+  "Before a call goes out": "policy",
+  "Still on your machine": "vault",
+};
+
 const jsonld = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -62,80 +64,76 @@ const jsonld = {
 };
 ---
 
-<Base title="ARMS, a local-first AI agent gateway" description="Open-source tools for agents, on your machine.">
+<Base title="ARMS, a local-first AI agent gateway" description="Tools for agents, on your machine.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
-  <div class="signal-page" data-direction="signal-objects">
-    <section class="signal-hero">
-      <div class="signal-copy">
-        <p class="signal-kicker">Local-first agent gateway</p>
-        <h1>{claims.headline}</h1>
-        <p class="lead">{claims.lead}</p>
-        <p class="signal-opening">{claims.opening}</p>
-        <div class="signal-actions">
-          <Button as="a" href={claims.action.href} variant="primary" size="large">{claims.action.label}</Button>
-          <a class="signal-button secondary" href="#policy-proof">See policy proof</a>
-        </div>
-        <p class="harnesslead">{claims.harnessLead}</p>
-        <div class="signal-harnesses" aria-label="Supported harnesses">
-          {claims.harnesses.map((harness) => (
-            <span>{harness}</span>
-          ))}
-        </div>
+  <div class="v2-page" data-direction="quiet-ring">
+    <section class="v2-hero">
+      <p class="v2-kicker reveal">Local-first agent gateway</p>
+      <h1 class="sharpen">{claims.headline}</h1>
+      <p class="v2-lead reveal">{claims.lead}</p>
+      <p class="v2-opening reveal">{claims.opening}</p>
+      <div class="v2-actions reveal">
+        <Button as="a" href={claims.action.href} variant="primary" size="large">{claims.action.label}</Button>
+        <a class="v2-button" href="#policy-proof">See policy proof</a>
       </div>
-      <div class="signal-proof" aria-label="Real ARMS console preview">
-        <div class="proof-bar"><span>ARMS console</span><span>deployed build proof</span></div>
-        <img class="shot shot-dark" src="/console-proof/dark-overview-tabs.webp" alt="Real ARMS console preview in dark mode" width="1600" height="1000" loading="eager" />
-        <img class="shot shot-light" src="/console-proof/light-overview-tabs.webp" alt="Real ARMS console preview in light mode" width="1600" height="1000" loading="eager" />
+      <p class="v2-harnesslead reveal">{claims.harnessLead}</p>
+      <div class="v2-harnesses reveal" aria-label="Supported harnesses">
+        {claims.harnesses.map((harness) => <span>{harness}</span>)}
+      </div>
+      <div class="v2-proof reveal" aria-label="Real ARMS console preview">
+        <div class="v2-proof-bar"><span>ARMS console</span><span>deployed build proof</span></div>
+        <img class="v2-shot v2-shot-dark" src="/console-proof/dark-overview-tabs.webp" alt="Real ARMS console preview in dark mode" width="1600" height="1000" loading="eager" />
+        <img class="v2-shot v2-shot-light" src="/console-proof/light-overview-tabs.webp" alt="Real ARMS console preview in light mode" width="1600" height="1000" loading="eager" />
       </div>
     </section>
 
-    <section class="signal-metrics" aria-label="Product facts">
+    <section class="v2-metrics reveal" aria-label="Product facts">
       {metrics.map((m, index) => (
         <article>
-          <span class="metric-num">{m.value}</span>
-          <span class="metric-label">{m.label}</span>
-          <span class="metric-note">0{index + 1} · {m.note}</span>
+          <span class={`v2-num st-${index + 1}`}>{m.value}</span>
+          <span class="v2-label">{m.label}</span>
+          <span class="v2-note">0{index + 1} · {m.note}</span>
         </article>
       ))}
     </section>
 
-    <section class="signal-board" id="policy-proof">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Policy filter</p>
-          <h2>Every call keeps its verdict.</h2>
-        </div>
-        <div class="filter-controls" role="group" aria-label="policy filter">
+    <section class="v2-band reveal" id="policy-proof">
+      <div class="v2-band-copy">
+        <p class="v2-kicker">Policy filter</p>
+        <h2>Every call keeps its verdict.</h2>
+        <p>{claims.does[2].body}</p>
+        <div class="v2-filter-controls" role="group" aria-label="policy filter">
           <button type="button" aria-pressed="true" data-filter="all">All</button>
           <button type="button" aria-pressed="false" data-filter="ALLOWED">Allowed</button>
           <button type="button" aria-pressed="false" data-filter="DENIED_HARNESS_TOOL">Denied</button>
           <button type="button" aria-pressed="false" data-filter="RATE_LIMITED_RPS">Limited</button>
         </div>
       </div>
-      <div class="signal-table" tabindex="0" aria-label="Sample policy audit rows">
-        <div class="table-head"><span>Harness</span><span>Call</span><span>Verdict</span><span>ms</span></div>
+      <div class="v2-table" tabindex="0" aria-label="Sample policy audit rows">
+        <div class="v2-table-head"><span>Harness</span><span>Call</span><span>Verdict</span><span>ms</span></div>
         {trace.map((row) => (
-          <div class="table-row" data-verdict={row.verdict}>
+          <div class="v2-table-row" data-verdict={row.verdict}>
             <span>{row.harness}</span>
             <strong>{row.call}</strong>
-            <span class={`verdict ${verdictClass(row.verdict)}`}>{row.verdict}</span>
-            <span class="ms">{row.ms}</span>
+            <span class={`v2-verdict ${verdictClass(row.verdict)}`}>{row.verdict}</span>
+            <span class="v2-ms">{row.ms}</span>
           </div>
         ))}
       </div>
-      <p class="signal-more"><a href="/log">Open the full policy log</a></p>
+      <p class="v2-more"><a href="/log">Open the full policy log</a></p>
     </section>
 
-    <section class="signal-map-section" aria-labelledby="connection-map-title">
-      <div class="section-head compact">
-        <div>
-          <p class="eyebrow">Connection map.</p>
-          <h2 id="connection-map-title">Which harness may reach which tool.</h2>
-        </div>
+    <section class="v2-band reveal" aria-labelledby="connection-map-title">
+      <div class="v2-band-copy">
+        <p class="v2-kicker">Connection map.</p>
+        <h2 id="connection-map-title">Which harness may reach which tool.</h2>
+        <p>{claims.plane[2].body}</p>
       </div>
-      <figure class="signal-map" tabindex="0" aria-label="Sample of which harness may reach which connector">
-        <figcaption>Connection map · sample</figcaption>
+      <figure class="v2-map-card" tabindex="0" aria-label="Sample of which harness may reach which connector">
+        <figcaption><span>connection map</span><span>sample</span></figcaption>
+        <div class="v2-map-scroll" tabindex="0" aria-label="Connection map, scrollable. Which harness may reach which connector.">
         <table>
+          <colgroup><col class="v2-map-label" /></colgroup>
           <thead>
             <tr><td></td>{mapCols.map((c) => <th scope="col">{c}</th>)}</tr>
           </thead>
@@ -150,62 +148,77 @@ const jsonld = {
             ))}
           </tbody>
         </table>
+        </div>
       </figure>
     </section>
 
-    <section class="signal-connectors">
-      <div class="section-head compact">
-        <div>
-          <p class="eyebrow">Connector inventory</p>
-          <h2>Named tools, no decoration.</h2>
-        </div>
+    <section class="v2-band reveal">
+      <div class="v2-band-copy">
+        <p class="v2-kicker">Connector inventory</p>
+        <h2>Named tools, no decoration.</h2>
+        <p>{claims.plane[1].body}</p>
       </div>
-      <div class="connector-grid">
-        {claims.connectors.map((connector, index) => (
-          <details class="signal-connector-card" open={index === 0}>
-            <summary><span>{connector.name}</span><span>{connectorScopes[connector.name] ?? "tool"}</span></summary>
-            <p>{connector.body}</p>
-          </details>
-        ))}
+      <div class="v2-connectors">
+        <div class="v2-connector-grid">
+          {claims.connectors.map((connector, index) => (
+            <details class="v2-connector" open={index === 0}>
+              <summary><span>{connector.name}</span><span>{connectorScopes[connector.name] ?? "tool"}</span></summary>
+              <p>{connector.body}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
 
     {claimGroups.map(([title, items]) => (
-      <section class="signal-claims" aria-labelledby={`claims-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-        <div class="section-head compact">
-          <div>
-            <p class="eyebrow">Product object</p>
-            <h2 id={`claims-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{title}</h2>
+      <section class="v2-band reveal" aria-labelledby={`claims-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+        <div class="v2-band-copy">
+          <p class="v2-kicker">Product object</p>
+          <h2 id={`claims-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{title}</h2>
+        </div>
+        {bandArt[title] ? (
+          <div class="v2-claims-split">
+            <div class="v2-claim-list">
+              {items.map((point) => (
+                <article>
+                  <h3>{point.title}</h3>
+                  <p>{point.body}</p>
+                </article>
+              ))}
+            </div>
+            <div class="v2-band-art"><Art art={bandArt[title]} /></div>
           </div>
-        </div>
-        <div class="claim-grid">
-          {items.map((point, index) => (
-            <article>
-              <span class="claim-index">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{point.title}</h3>
-              <p>{point.body}</p>
-            </article>
-          ))}
-        </div>
+        ) : (
+          <div class="v2-claim-grid">
+            {items.map((point, index) => (
+              <article>
+                <span class="v2-claim-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     ))}
 
-    <section class="signal-close">
-      <p class="eyebrow">Open tools, local first</p>
+    <section class="v2-close reveal">
+      <Art art="close-ring" />
+      <p class="v2-kicker">Open tools, local first</p>
       <h2>The gateway stays inspectable.</h2>
       <p>
-        ARMS is open source, runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.
+        ARMS runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.
       </p>
-      <div class="signal-actions">
-        <a class="signal-button" href={claims.action.href}>Get ARMS on GitHub</a>
-        <a class="signal-button secondary" href={claims.issue.href}>{claims.issue.label}</a>
+      <div class="v2-actions">
+        <Button as="a" href={claims.action.href} variant="primary" size="large">{claims.action.label}</Button>
+        <a class="v2-button" href={claims.issue.href}>{claims.issue.label}</a>
       </div>
     </section>
   </div>
 
   <script is:inline>
     const buttons = document.querySelectorAll("[data-filter]");
-    const rows = document.querySelectorAll(".table-row[data-verdict]");
+    const rows = document.querySelectorAll(".v2-table-row[data-verdict]");
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         const filter = button.getAttribute("data-filter");
@@ -215,5 +228,16 @@ const jsonld = {
         });
       });
     });
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".v2-page .reveal");
+      if (reduced || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
   </script>
 </Base>

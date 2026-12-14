@@ -2,73 +2,56 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/* Previews moved out of the shipped build (15 Dec ruling): the sources live in
+   preview-src/look/ and must NOT be built into dist. Gate config unchanged. */
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const round = join(dist, "look", "directions");
 
-if (existsSync(join(root, "src", "pages", "look", "directions", "shared.ts"))) {
-  console.error("shared direction data still lives inside the route tree");
+if (existsSync(join(root, "src", "pages", "look"))) {
+  console.error("preview pages still inside the route tree (src/pages/look)");
+  process.exit(1);
+}
+if (existsSync(join(dist, "look"))) {
+  console.error("preview routes shipped in dist (dist/look exists)");
   process.exit(1);
 }
 if (!existsSync(join(root, "src", "lib", "directions.ts"))) {
   console.error("shared direction data missing from src/lib");
   process.exit(1);
 }
-
-function read(path: string, label: string): string {
-  const file = join(round, path);
-  if (!existsSync(file)) {
-    console.error("missing coded direction output: " + label);
-    process.exit(1);
-  }
-  return readFileSync(file, "utf8");
-}
-
-const index = read("index.html", "round index");
-for (const phrase of [
-  "real running coded options",
-  "Signal objects",
-  "Clay observatory",
-  "Spectrum console",
-  "scored taste corpus",
-]) {
-  if (!index.includes(phrase)) {
-    console.error("round index missing: " + phrase);
-    process.exit(1);
-  }
-}
-if (!index.includes('name="robots" content="noindex, nofollow"')) {
-  console.error("round index is crawlable");
+if (!existsSync(join(root, "preview-src", "look", "directions", "index.astro"))) {
+  console.error("preview sources missing from preview-src/look/directions");
   process.exit(1);
 }
 
-const pages = [
-  ["signal-objects", "data-direction=\"signal-objects\"", "policy filter"],
-  ["clay-observatory", "data-direction=\"clay-observatory\"", "connector picker"],
-  ["spectrum-console", "data-direction=\"spectrum-console\"", "console tabs"],
-] as const;
-
-for (const [slug, marker, interaction] of pages) {
-  const html = read(`${slug}/index.html`, slug);
-  for (const phrase of [
-    marker,
-    interaction,
-    "/console-proof/dark-overview-tabs.webp",
-    "/console-proof/light-overview-tabs.webp",
-    "Real ARMS console preview",
-    "prefers-reduced-motion",
+/* Shipped pages must not carry the dead repo href or open-source claims. */
+const shipped = [
+  join(dist, "index.html"),
+  join(dist, "privacy", "index.html"),
+  join(dist, "terms", "index.html"),
+];
+for (const file of shipped) {
+  const html = readFileSync(file, "utf8");
+  for (const banned of [
+    "github.com/Whyknot-live/ARMS",
+    "open-source",
+    "open source",
+    "Get ARMS on GitHub",
   ]) {
-    if (!html.includes(phrase)) {
-      console.error(`${slug} missing: ${phrase}`);
-      process.exit(1);
-    }
-  }
-  for (const banned of ["journey-run", "capsule__", "lucide", "Product Hunt style", "Cloudflare style"]) {
     if (html.includes(banned)) {
-      console.error(`${slug} carries banned/rejected marker: ${banned}`);
+      console.error(`${file} carries banned shipped copy: ${banned}`);
       process.exit(1);
     }
   }
 }
+const home = readFileSync(join(dist, "index.html"), "utf8");
+if (!home.includes("Request early access")) {
+  console.error("home missing the early-access button");
+  process.exit(1);
+}
+if (!home.includes("issues/new?title=Early%20access%20request")) {
+  console.error("home early-access href missing");
+  process.exit(1);
+}
 
-console.log("direction round coded pages: 3/3");
+console.log("previews out of shipped build: ok");

@@ -1,0 +1,124 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { claims } from "../../../claims.ts";
+import { metrics } from "../../../lib/directions.ts";
+import Art from "../../../components/v2-art.astro";
+
+/* Option B — Evidence rail. Left sticky rail carries the story; right column
+   carries numbered claims with a code-drawn illustration each and verdict
+   bars that grow on scroll. Reduced motion paints the static frame. */
+---
+
+<Base title="ARMS v2 option B — Evidence rail" description="Preview direction B for the ARMS homepage v2." unindexed>
+  <link slot="head" rel="stylesheet" href="/preview-v2/option-b.css" />
+  <div class="opt-b">
+    <section class="b-hero">
+      <div class="b-copy">
+        <p class="b-kicker">Local-first agent gateway</p>
+        <h1>{claims.headline}</h1>
+        <p class="b-lead">{claims.lead}</p>
+        <p class="b-opening">{claims.opening}</p>
+        <div class="b-actions">
+          <a class="b-primary" href={claims.action.href}>{claims.action.label}</a>
+          <a class="b-secondary" href="#map">See the connection map</a>
+        </div>
+        <p class="b-harnesslead">{claims.harnessLead}</p>
+        <div class="b-harnesses" aria-label="Supported harnesses">
+          {claims.harnesses.map((h) => <span>{h}</span>)}
+        </div>
+      </div>
+      <div class="b-hero-art"><Art art="hero-trace" /></div>
+    </section>
+
+    <section class="b-rail">
+      <div class="b-rail-side">
+        <p class="b-kicker">What it does</p>
+        <h2>One place every call passes.</h2>
+        <p>{claims.opening}</p>
+        <p>{claims.plane[0].body}</p>
+        <Art art="hero-route" />
+      </div>
+      <div class="b-claims">
+        {claims.does.map((point, i) => (
+          <article class="b-claim reveal">
+            <span class={`b-index st-${i + 1}`}>{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+              {i === 0 && <div class="b-art"><Art art="router" /></div>}
+              {i === 2 && (
+                <div class="b-bars reveal" aria-label="Sample verdict counts: 4 allowed, 1 denied, 1 rate limited">
+                  <div class="b-bar"><span class="b-bar-label">allowed</span><span class="b-bar-track"><span class="b-bar-fill ok"></span></span><strong>4</strong></div>
+                  <div class="b-bar"><span class="b-bar-label">rate limited</span><span class="b-bar-track"><span class="b-bar-fill warn"></span></span><strong>1</strong></div>
+                  <div class="b-bar"><span class="b-bar-label">denied</span><span class="b-bar-track"><span class="b-bar-fill no"></span></span><strong>1</strong></div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+
+        {claims.decisions.map((point, i) => (
+          <article class="b-claim reveal">
+            <span class={`b-index st-${(i % 3) + 1}`}>{String(i + 4).padStart(2, "0")}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+              {i === 0 && <div class="b-art"><Art art="policy" /></div>}
+            </div>
+          </article>
+        ))}
+
+        {claims.plane.map((point, i) => (
+          <article class="b-claim reveal" id={i === 2 ? "map" : undefined}>
+            <span class={`b-index st-${(i % 3) + 1}`}>{String(i + 7).padStart(2, "0")}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+              {i === 2 && <div class="b-art"><Art art="map" /></div>}
+            </div>
+          </article>
+        ))}
+
+        {claims.local.map((point, i) => (
+          <article class="b-claim reveal">
+            <span class={`b-index st-${(i % 3) + 1}`}>{String(i + 10).padStart(2, "0")}</span>
+            <div>
+              <h3>{point.title}</h3>
+              <p>{point.body}</p>
+              {i === 1 && <div class="b-art"><Art art="vault" /></div>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="b-close reveal">
+      <div class="b-close-inner">
+        <Art art="close-ring" />
+        <h2>The gateway stays inspectable.</h2>
+        <p>ARMS runs on your machine, keeps its policy decisions visible, and stores credentials in an encrypted vault whose key stays with you.</p>
+        <div class="b-actions" style="justify-content:center">
+          <a class="b-primary" href={claims.action.href}>{claims.action.label}</a>
+          <a class="b-secondary" href={claims.issue.href}>{claims.issue.label}</a>
+        </div>
+        <p class="b-harnesslead">{metrics[0].value} native connectors · {metrics[1].value} named harnesses · {metrics[2].value} decision</p>
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".opt-b .reveal, .opt-b .b-bars");
+      if (reduced || !("IntersectionObserver" in window)) {
+        document.querySelectorAll(".opt-b .b-bars").forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>
