@@ -2,3 +2,5 @@ node_modules
 .hallmark
 dist
 .astro
+
+.stitch.json
