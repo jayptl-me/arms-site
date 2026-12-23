@@ -36,7 +36,7 @@ for (const phrase of ["Claude Code", "Connection map.", "GitHub", "Gmail", "Encr
     process.exit(1);
   }
 }
-if (!html.includes('href="/privacy"') || !html.includes('href="/terms"')) {
+if (!html.includes('href="/privacy/"') || !html.includes('href="/terms/"')) {
   console.error("legal links missing");
   process.exit(1);
 }
@@ -50,6 +50,11 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const robots = readFileSync(join(dist, "robots.txt"), "utf8");
 if (!robots.includes("User-agent: *") || !robots.includes("Disallow: /look/")) {
   console.error("robots.txt missing or preview routes crawlable");
+  process.exit(1);
+}
+// A crawler can only obey the noindex on /parts/ if robots.txt lets it fetch the page.
+if (robots.includes("Disallow: /parts") || !readFileSync(join(dist, "parts/index.html"), "utf8").includes('content="noindex, nofollow"')) {
+  console.error("/parts/ must be crawlable and noindex");
   process.exit(1);
 }
 
@@ -70,6 +75,29 @@ const ld = homeHtml.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]
 if (!ld || !JSON.parse(ld[1]) || JSON.parse(ld[1])["@type"] !== "SoftwareApplication" || "aggregateRating" in JSON.parse(ld[1])) {
   console.error("home ld+json missing, unparseable, wrong type, or carries a rating");
   process.exit(1);
+}
+
+const blocks = [...homeHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+if (!blocks.some((b) => b["@type"] === "WebSite" && b.name === "ARMS" && b.url === "https://arms.whyknot.live/")) {
+  console.error("home WebSite block missing: search engines get no site name");
+  process.exit(1);
+}
+
+const shareCard = readFileSync(join(dist, "share-card.jpg"));
+if (shareCard[0] !== 0xff || shareCard[1] !== 0xd8) {
+  console.error("share-card.jpg is not a JPEG");
+  process.exit(1);
+}
+for (const page of ["", "log", "privacy", "terms"]) {
+  const pageHtml = readFileSync(join(dist, page, "index.html"), "utf8");
+  if (!pageHtml.includes('property="og:image" content="https://arms.whyknot.live/share-card.jpg"') || !pageHtml.includes('content="summary_large_image"')) {
+    console.error("/" + page + " has no share picture");
+    process.exit(1);
+  }
+  if (/href="\/(log|privacy|terms)"/.test(pageHtml)) {
+    console.error("/" + page + " links to an address without its trailing slash");
+    process.exit(1);
+  }
 }
 
 for (const [page, heading] of [

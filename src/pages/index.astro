@@ -59,13 +59,26 @@ const jsonld = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS, Linux",
   license: "https://www.apache.org/licenses/LICENSE-2.0",
-  author: { "@type": "Organization", name: "WhyKnot", url: "https://whyknot.live" },
+  author: { "@type": "Organization", name: "WhyKnot", url: "https://www.whyknot.live/" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+/* The site name search engines may show. SoftwareApplication stays the first block: test/launch.ts reads it. */
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "ARMS",
+  alternateName: "arms.whyknot.live",
+  url: "https://arms.whyknot.live/",
 };
 ---
 
-<Base title="ARMS, a local-first AI agent gateway" description="Tools for agents, on your machine.">
+<Base
+  title="ARMS: local MCP gateway for coding agents"
+  description="A local MCP gateway for Claude Code, Cursor and other coding agents. Choose which tools each agent may use, and review allowed and blocked calls in the audit log."
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(website)} />
   <div class="v2-page" data-direction="quiet-ring">
     <section class="v2-hero">
       <p class="v2-kicker reveal">Local-first agent gateway</p>
@@ -120,7 +133,7 @@ const jsonld = {
           </div>
         ))}
       </div>
-      <p class="v2-more"><a href="/log">Open the full policy log</a></p>
+      <p class="v2-more"><a href="/log/">Open the full policy log</a></p>
     </section>
 
     <section class="v2-band reveal" aria-labelledby="connection-map-title">
