@@ -76,9 +76,23 @@ try {
         const messages: string[] = [];
         page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") messages.push(m.text()); });
         page.on("pageerror", (e) => messages.push(e.message));
-        if (mode === "scripts-refused") await page.route("**/*.js", (route) => route.abort());
-        const response = await page.goto(base + path, { waitUntil: "load" });
+        let refused = 0;
+        if (mode === "scripts-refused") await page.route("**/*.js", (route) => { refused++; return route.abort(); });
         runs++;
+        // A slow answer gets one more try. A second one is a failure of this run, not the end of the whole check.
+        const open = () => page.goto(base + path, { waitUntil: "load", timeout: 20_000 }).catch((error: Error) => error);
+        let response = await open();
+        if (response instanceof Error) {
+          console.log(`LIVE RETRY ${label}: ${response.message.split("\n")[0]}`);
+          messages.length = 0;
+          response = await open();
+        }
+        if (response instanceof Error) {
+          fail(`${label}: did not load twice: ${response.message.split("\n")[0]}`);
+          await context.close();
+          continue;
+        }
+        if (mode === "scripts-refused" && refused === 0) fail(`${label}: no script file was refused, so this proves nothing`);
         if (!response?.headers()["content-security-policy"]?.includes("script-src")) fail(`${label}: no policy header, so this proves nothing`);
         const expected = path === "/no-such-page/" ? 404 : 200;
         if (response?.status() !== expected) fail(`${label}: status ${response?.status()}`);
