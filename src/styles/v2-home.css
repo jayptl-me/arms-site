@@ -242,11 +242,11 @@
   font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1; letter-spacing: -0.04em;
 }
 .v2-close p:not(.v2-kicker) { max-width: 640px; margin: 20px auto 0; color: var(--v2-muted); line-height: 1.65; }
+/* Visible by default: only src/scripts/home.ts adds .reveals, so a blocked script never hides text. */
 .v2-page .reveal {
-  opacity: 0; transform: translateY(18px);
   transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.v2-page .reveal.in { opacity: 1; transform: translateY(0); }
+.v2-page.reveals .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
 @media (max-width: 900px) {
   .v2-claims-split { grid-template-columns: 1fr; }
   .v2-claim-grid { grid-template-columns: 1fr; }
@@ -266,6 +266,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .v2-page .sharpen { animation: none; }
-  .v2-page .reveal { opacity: 1; transform: none; transition: none; }
+  .v2-page.reveals .reveal:not(.in) { opacity: 1; transform: none; }
+  .v2-page .reveal { transition: none; }
   .v2-button, .v2-page .ss-button, .v2-filter-controls button { transition: none; }
 }

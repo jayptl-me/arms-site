@@ -59,13 +59,26 @@ const jsonld = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "macOS, Linux",
   license: "https://www.apache.org/licenses/LICENSE-2.0",
-  author: { "@type": "Organization", name: "WhyKnot", url: "https://whyknot.live" },
+  author: { "@type": "Organization", name: "WhyKnot", url: "https://www.whyknot.live/" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+/* The site name search engines may show. SoftwareApplication stays the first block: test/launch.ts reads it. */
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "ARMS",
+  alternateName: "arms.whyknot.live",
+  url: "https://arms.whyknot.live/",
 };
 ---
 
-<Base title="ARMS, a local-first AI agent gateway" description="Tools for agents, on your machine.">
+<Base
+  title="ARMS: the MCP gateway for coding agents"
+  description="An MCP gateway for Claude Code, Devin and other coding agents. Choose which tools each agent may use, and review allowed and blocked calls in the audit log."
+>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(website)} />
   <div class="v2-page" data-direction="quiet-ring">
     <section class="v2-hero">
       <p class="v2-kicker reveal">Local-first agent gateway</p>
@@ -100,7 +113,7 @@ const jsonld = {
     <section class="v2-band reveal" id="policy-proof">
       <div class="v2-band-copy">
         <p class="v2-kicker">Policy filter</p>
-        <h2>Every call keeps its verdict.</h2>
+        <h2>Allowed or blocked, with the verdict.</h2>
         <p>{claims.does[2].body}</p>
         <div class="v2-filter-controls" role="group" aria-label="policy filter">
           <button type="button" aria-pressed="true" data-filter="all">All</button>
@@ -120,7 +133,7 @@ const jsonld = {
           </div>
         ))}
       </div>
-      <p class="v2-more"><a href="/log">Open the full policy log</a></p>
+      <p class="v2-more"><a href="/log/">Open the full policy log</a></p>
     </section>
 
     <section class="v2-band reveal" aria-labelledby="connection-map-title">
@@ -216,28 +229,5 @@ const jsonld = {
     </section>
   </div>
 
-  <script is:inline>
-    const buttons = document.querySelectorAll("[data-filter]");
-    const rows = document.querySelectorAll(".v2-table-row[data-verdict]");
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.getAttribute("data-filter");
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-        rows.forEach((row) => {
-          row.hidden = filter !== "all" && row.getAttribute("data-verdict") !== filter;
-        });
-      });
-    });
-    (function () {
-      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var items = document.querySelectorAll(".v2-page .reveal");
-      if (reduced || !("IntersectionObserver" in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.12 });
-      items.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
+  <script src="../scripts/home.ts"></script>
 </Base>

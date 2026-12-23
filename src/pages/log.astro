@@ -31,13 +31,14 @@ const group = (v: string) =>
 const harnesses = [...new Set(rows.map((r) => r.h))];
 ---
 
-<Base title="ARMS — Policy log" description="Every call, every verdict: the gateway's audit surface.">
+<Base title="ARMS — Policy log" description="Allowed calls and policy blocks, each with its verdict, in the ARMS audit log.">
   <div class="container">
     <section class="logpage">
       <h1>Policy log</h1>
-      <p class="lead">Every call, every verdict. The audit the gateway keeps for each decision.</p>
+      <p class="lead">Allowed calls and policy blocks, each with its verdict.</p>
 
-      <article class="latest" aria-label="The newest call">
+      <p class="legend muted">Example data</p>
+      <article class="latest" aria-label="Example of the newest call">
         <div class="latest__head">
           <span class="latest__tag">newest</span>
           <span class="latest__ms">84 ms</span>

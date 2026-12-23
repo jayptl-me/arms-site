@@ -1,5 +1,7 @@
 /* Copied from UIFoundry packages/react/badge/badge.css at commit c2c6b490e422e8a63739408a21e3c312b55ade34.
- * MIT licence, see src/ui/NOTICE.md. Local changes: none. */
+ * MIT licence, see src/ui/NOTICE.md. Local changes: success and warning text is the tone
+ * pulled 30% toward --color-ink, because the bare tone fails contrast on its own 12% tint at
+ * caption size (axe, serious, /parts/: 4.4:1 and 4.2:1). */
 /* Stillstate Badge (React). Reads design-systems/stillstate/tokens.css; declares no literals.
    Copied verbatim from the canonical artifact packages/html/badge/badge.css: same selectors,
    same values, same class contract. Static component: no interaction, no motion, no script.
@@ -58,8 +60,8 @@
    Contrast pairs (computed from tokens.css values at the caption step):
    neutral  ink on sunken                        ~14.1:1
    accent   accent-strong on accent-soft         ~6.0:1
-   success  success on a 12% success tint        ~5.0:1
-   warning  warning on a 12% warning tint        ~4.8:1
+   success  success-ink on a 12% success tint    ~4.9:1
+   warning  warning-ink on a 12% warning tint     ~4.7:1
    danger   danger on a 12% danger tint          ~6.1:1
    tokens.css carries a soft background only for accent (accent-soft); the
    success, warning and danger soft backgrounds are derived with color-mix from
@@ -71,12 +73,12 @@
 
 .ss-badge--success {
   background: color-mix(in oklab, var(--color-success) 12%, var(--color-surface));
-  color: var(--color-success);
+  color: color-mix(in oklab, var(--color-success) 70%, var(--color-ink) 30%);
 }
 
 .ss-badge--warning {
   background: color-mix(in oklab, var(--color-warning) 12%, var(--color-surface));
-  color: var(--color-warning);
+  color: color-mix(in oklab, var(--color-warning) 70%, var(--color-ink) 30%);
 }
 
 .ss-badge--danger {

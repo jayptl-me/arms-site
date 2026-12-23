@@ -64,9 +64,18 @@ grep -q 'aggregateRating' "$d/index.html" || { echo "NEGATIVE sd plant failed"; 
 expect_fail sd bun scripts/structured-data.ts --dist "$d"
 
 # links: an internal href that points at a page that does not exist.
-d=$(copy_dist links); sed -i 's#href="/privacy"#href="/privacy-missing"#' "$d/index.html"
+d=$(copy_dist links); sed -i 's#href="/privacy/"#href="/privacy-missing/"#' "$d/index.html"
 grep -q 'privacy-missing' "$d/index.html" || { echo "NEGATIVE links plant failed"; missed=$((missed + 1)); }
 expect_fail links bun scripts/links.ts --dist "$d" --no-external
+
+# policy: an inline script the host would block.
+d=$(copy_dist policy); sed -i 's#</body>#<script>document.title="planted"</script>&#' "$d/log/index.html"
+grep -q 'planted' "$d/log/index.html" || { echo "NEGATIVE policy plant failed"; missed=$((missed + 1)); }
+expect_fail policy bun scripts/policy.ts --dist "$d"
+
+# live: blocks hidden by plain CSS, the fault that left the home page blank.
+d=$(copy_dist live); for f in "$d"/_astro/*.css; do echo '.v2-page .reveal:not(.in){opacity:0}' >> "$f"; done
+expect_fail live bun scripts/live-browser.ts --dist "$d"
 
 echo "NEGATIVE missed=$missed"
 [ "$missed" -eq 0 ]

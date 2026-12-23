@@ -64,7 +64,26 @@ let runs = 0;
 let shellFails = 0;
 const fail = (msg: string) => { shellFails++; console.log("SHELL FAIL " + msg); };
 
+/** Wait for the page to stop moving. Entrance fades and theme transitions change colours while
+   they run, and axe then reports contrast no settled page has: the same commit, same box, gave
+   6 and 288 violations in two back-to-back runs before this wait. */
+async function settle(page: Page) {
+  const deadline = Date.now() + 2000;
+  for (;;) {
+    const running = await page.evaluate(() =>
+      document.getAnimations().filter((a) => {
+        if (a.playState !== "running") return false;
+        const timing = (a.effect as KeyframeEffect | null)?.getComputedTiming();
+        return !timing || timing.iterations !== Infinity;
+      }).length,
+    );
+    if (running === 0 || Date.now() > deadline) return;
+    await page.waitForTimeout(50);
+  }
+}
+
 async function axe(page: Page, label: string) {
+  await settle(page);
   const result = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   runs++;
   for (const v of result.violations) {
