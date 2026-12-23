@@ -33,7 +33,7 @@ need("Real ARMS console preview");
 need('aria-label="policy filter"');
 need('data-filter="DENIED_HARNESS_TOOL"');
 need('data-filter="RATE_LIMITED_RPS"');
-need("Every call keeps its verdict.");
+need("Allowed or blocked, with the verdict.");
 need("Open the full policy log");
 need("Connection map.");
 need("Which harness may reach which tool.");

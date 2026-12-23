@@ -88,6 +88,12 @@ if (/every call|every verdict|each decision/i.test(readFileSync(join(dist, "log/
   console.error("/log/ claims every call is logged");
   process.exit(1);
 }
+// Its rows are made up, so they must say so before the first one.
+const logHtml = readFileSync(join(dist, "log/index.html"), "utf8");
+if (!(logHtml.indexOf("Example data") > 0 && logHtml.indexOf("Example data") < logHtml.indexOf('class="latest"'))) {
+  console.error("/log/ shows example rows without the label");
+  process.exit(1);
+}
 
 const shareCard = readFileSync(join(dist, "share-card.jpg"));
 if (shareCard[0] !== 0xff || shareCard[1] !== 0xd8) {
