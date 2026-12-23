@@ -83,6 +83,12 @@ if (!blocks.some((b) => b["@type"] === "WebSite" && b.name === "ARMS" && b.url =
   process.exit(1);
 }
 
+// The gateway refuses some calls without an audit entry, so the log page must not promise every call.
+if (/every call|every verdict|each decision/i.test(readFileSync(join(dist, "log/index.html"), "utf8"))) {
+  console.error("/log/ claims every call is logged");
+  process.exit(1);
+}
+
 const shareCard = readFileSync(join(dist, "share-card.jpg"));
 if (shareCard[0] !== 0xff || shareCard[1] !== 0xd8) {
   console.error("share-card.jpg is not a JPEG");
