@@ -229,28 +229,5 @@ const website = {
     </section>
   </div>
 
-  <script is:inline>
-    const buttons = document.querySelectorAll("[data-filter]");
-    const rows = document.querySelectorAll(".v2-table-row[data-verdict]");
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const filter = button.getAttribute("data-filter");
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-        rows.forEach((row) => {
-          row.hidden = filter !== "all" && row.getAttribute("data-verdict") !== filter;
-        });
-      });
-    });
-    (function () {
-      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var items = document.querySelectorAll(".v2-page .reveal");
-      if (reduced || !("IntersectionObserver" in window)) return;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.12 });
-      items.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
+  <script src="../scripts/home.ts"></script>
 </Base>

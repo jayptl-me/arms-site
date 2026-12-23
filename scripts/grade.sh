@@ -24,6 +24,7 @@ gate build bun run build
 gate test bun run test
 gate a11y bun run a11y
 gate budget bun run budget
+gate live bun run live
 gate sd bun scripts/structured-data.ts
 gate links bun scripts/links.ts
 gate perf bun scripts/perf.ts

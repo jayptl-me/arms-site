@@ -10,15 +10,12 @@ import { Card } from "../ui/card/card";
 import "../ui/card/card.css";
 import { Table } from "../ui/table/table";
 import "../ui/table/table.css";
-import { Tabs } from "../ui/tabs/tabs";
 import "../ui/tabs/tabs.css";
-import { Accordion } from "../ui/accordion/accordion";
 import "../ui/accordion/accordion.css";
 import "../ui/dialog/dialog.css";
-import { Tooltip } from "../ui/tooltip/tooltip";
 import "../ui/tooltip/tooltip.css";
 import "../ui/menu/menu.css";
-import { DialogDemo, MenuDemo } from "../components/GalleryBits";
+import { LiveDemo } from "../components/PartsLive";
 ---
 
 <Base title="ARMS parts gallery" description="Component states. Not indexed." unindexed>
@@ -29,50 +26,49 @@ import { DialogDemo, MenuDemo } from "../components/GalleryBits";
     <section>
       <h2>Button</h2>
       <div class="row">
-        <Button client:load variant="primary">Primary</Button>
-        <Button client:load variant="secondary">Secondary</Button>
-        <Button client:load variant="quiet">Quiet</Button>
-        <Button client:load variant="danger">Danger</Button>
-        <Button client:load variant="primary" disabled>Disabled</Button>
-        <Button client:load variant="primary" loading>Loading</Button>
+        <Button variant="primary">Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="quiet">Quiet</Button>
+        <Button variant="danger">Danger</Button>
+        <Button variant="primary" disabled>Disabled</Button>
+        <Button variant="primary" loading>Loading</Button>
       </div>
       <div class="row">
-        <Button client:load size="small">Small</Button>
-        <Button client:load size="medium">Medium</Button>
-        <Button client:load size="large">Large</Button>
+        <Button size="small">Small</Button>
+        <Button size="medium">Medium</Button>
+        <Button size="large">Large</Button>
       </div>
     </section>
 
     <section>
       <h2>Badge</h2>
       <div class="row">
-        <Badge client:load tone="neutral">neutral</Badge>
-        <Badge client:load tone="accent">accent</Badge>
-        <Badge client:load tone="success">success</Badge>
-        <Badge client:load tone="warning">warning</Badge>
-        <Badge client:load tone="danger">danger</Badge>
-        <Badge client:load tone="accent" variant="solid">solid</Badge>
-        <Badge client:load tone="accent" variant="outline">outline</Badge>
+        <Badge tone="neutral">neutral</Badge>
+        <Badge tone="accent">accent</Badge>
+        <Badge tone="success">success</Badge>
+        <Badge tone="warning">warning</Badge>
+        <Badge tone="danger">danger</Badge>
+        <Badge tone="accent" variant="solid">solid</Badge>
+        <Badge tone="accent" variant="outline">outline</Badge>
       </div>
     </section>
 
     <section>
       <h2>Separator</h2>
-      <Separator client:load />
+      <Separator />
     </section>
 
     <section>
       <h2>Card</h2>
       <div class="row top">
-        <Card client:load title="A quiet card" description="Medium padding." padding="medium">Card body.</Card>
-        <Card client:load title="A larger card" description="Large padding." padding="large">Card body.</Card>
+        <Card title="A quiet card" description="Medium padding." padding="medium">Card body.</Card>
+        <Card title="A larger card" description="Large padding." padding="large">Card body.</Card>
       </div>
     </section>
 
     <section>
       <h2>Table</h2>
       <Table
-        client:load
         caption="Recent calls through the gateway"
         columns={[
           { key: "harness", header: "Harness" },
@@ -88,42 +84,30 @@ import { DialogDemo, MenuDemo } from "../components/GalleryBits";
 
     <section>
       <h2>Tabs</h2>
-      <Tabs
-        client:load
-        tabs={[
-          { value: "one", label: "First", panel: "First tab panel." },
-          { value: "two", label: "Second", panel: "Second tab panel." },
-          { value: "three", label: "Disabled", disabled: true },
-        ]}
-      />
+      <div data-live="tabs"><LiveDemo name="tabs" /></div>
     </section>
 
     <section>
       <h2>Accordion</h2>
-      <Accordion
-        client:load
-        items={[
-          { value: "a", heading: "What ARMS routes", content: "Calls from your agents to the services you use." },
-          { value: "b", heading: "What it decides", content: "Every call passes a policy check first." },
-        ]}
-      />
+      <div data-live="accordion"><LiveDemo name="accordion" /></div>
     </section>
 
     <section>
       <h2>Dialog</h2>
-      <DialogDemo client:load />
+      <div data-live="dialog"><LiveDemo name="dialog" /></div>
     </section>
 
     <section>
       <h2>Tooltip</h2>
-      <Tooltip client:load content="The verdict for this call" placement="top" triggerContent="Hover me" />
+      <div data-live="tooltip"><LiveDemo name="tooltip" /></div>
     </section>
 
     <section>
       <h2>Menu</h2>
-      <MenuDemo client:load />
+      <div data-live="menu"><LiveDemo name="menu" /></div>
     </section>
   </div>
+  <script src="../scripts/parts.ts"></script>
 </Base>
 
 <style>
